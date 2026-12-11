@@ -4,7 +4,8 @@ const router = express.Router();
   
 router.get('/getpeerinfo', async (req, res) => {
     try {
-        const response = await fetch(config.VERUS_NODE_ADDRESS, {
+        const nodeAddress = config.getNodeAddress(req.networkName);
+        const response = await fetch(nodeAddress, {
             method: 'POST',
             headers: {
               'content-type': 'text/plain;',
